@@ -1,0 +1,130 @@
+.customer-site {
+  min-height: 100vh;
+  background: var(--cs-paper);
+  color: var(--cs-ink);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.customer-site h1,
+.customer-site h2,
+.customer-site h3 {
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  font-weight: 560;
+  margin: 0;
+}
+
+.customer-site a { color: inherit; }
+
+.customer-site :focus-visible {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: 3px;
+}
+
+.cs-header, .cs-main, .cs-footer {
+  width: min(1120px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.cs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+}
+
+.cs-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+.cs-brand svg { width: 36px; height: 36px; display: block; }
+.cs-brand img { width: 36px; height: 36px; object-fit: cover; border-radius: 8px; }
+
+.cs-nav { display: flex; gap: 18px; align-items: center; }
+.cs-nav a { text-decoration: none; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; }
+.cs-menu { display: none; }
+
+.cs-hero { padding: 28px 0 12px; max-width: 18em; }
+.customer-site[data-layout='editorial'] .cs-hero { max-width: 16em; }
+.customer-site[data-layout='service'] .cs-hero {
+  max-width: none;
+  display: grid;
+  gap: 18px;
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--cs-soft);
+}
+.cs-kicker { font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cs-muted); margin-bottom: 8px; }
+.cs-hero h1 { font-size: clamp(36px, 6vw, 68px); }
+.cs-hero p { margin-top: 12px; max-width: 42rem; font-size: 18px; }
+.cs-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+.cs-button, .cs-button-secondary {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 650;
+  border: 1px solid transparent;
+}
+.cs-button { background: var(--cs-accent); color: var(--cs-on-accent); }
+.cs-button-secondary { background: transparent; color: var(--cs-ink); border-color: color-mix(in srgb, var(--cs-ink) 25%, transparent); }
+
+.cs-section { padding: 28px 0; }
+.cs-section h2 { font-size: clamp(26px, 3vw, 40px); margin-bottom: 12px; }
+.cs-prose { display: grid; gap: 10px; max-width: 65ch; }
+.cs-points { display: grid; gap: 14px; }
+.cs-points article { padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--cs-ink) 14%, transparent); }
+.cs-points h3 { font-size: 20px; }
+
+.cs-products { display: grid; gap: 16px; }
+.cs-product {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--cs-ink) 14%, transparent);
+}
+.cs-product img { width: 120px; height: 120px; object-fit: cover; border-radius: 12px; }
+.cs-product.no-photo { grid-template-columns: 1fr; }
+.cs-price { font-weight: 700; margin: 4px 0; }
+.customer-site[data-prices='true'] .cs-price { font-size: 22px; }
+
+.cs-details { display: grid; gap: 8px; }
+.cs-details div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; }
+.cs-details dt { color: var(--cs-muted); }
+
+.cs-form { display: grid; gap: 12px; max-width: 520px; }
+.cs-form label { display: grid; gap: 6px; font-size: 14px; font-weight: 650; }
+.cs-form input, .cs-form textarea {
+  min-height: 44px;
+  border: 1px solid color-mix(in srgb, var(--cs-ink) 22%, transparent);
+  background: var(--cs-paper);
+  color: var(--cs-ink);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font: inherit;
+}
+.cs-form textarea { min-height: 120px; }
+.cs-hp { position: absolute; left: -9999px; }
+
+.cs-footer { padding: 28px 0 48px; color: var(--cs-muted); font-size: 14px; }
+
+@media (max-width: 720px) {
+  .cs-nav { display: none; }
+  .cs-menu { display: block; }
+  .cs-menu summary { min-height: 44px; cursor: pointer; }
+  .cs-menu a { display: flex; min-height: 44px; align-items: center; text-decoration: none; }
+  .cs-product { grid-template-columns: 1fr; }
+  .cs-details div { grid-template-columns: 1fr; gap: 2px; }
+}

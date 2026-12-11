@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local studio data
+/data
+
+launchroom_design_master_prompt.md
+launchroom_product_specification.md
