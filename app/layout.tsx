@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: '%s · Launchroom Studio',
   },
   description:
-    'Describe your business and let Launchroom create a brand, write the website and publish a live page. You make the creative decisions.',
+    'Describe your business and let AI create your brand identity, imagery, website copy and a complete website you can download and make your own.',
 }
 
 const themeScript = `(function(){try{var p=localStorage.getItem('launchroom-theme')||'light';var t=p;if(p==='system'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}if(t!=='light'&&t!=='dark')t='light';var root=document.documentElement;root.setAttribute('data-theme',t);root.setAttribute('data-theme-preference',p);root.style.colorScheme=t}catch(e){}})();`

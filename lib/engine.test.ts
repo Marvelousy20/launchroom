@@ -9,6 +9,7 @@ import { extractBrief } from './brief'
 import { checksBlock, runChecks } from './checks'
 import { hexToHsl } from './color'
 import { missingFields } from './domain'
+import { websiteZip } from './export-site'
 import { brandKitZip } from './kit'
 import { hashPassword, readSessionToken, signSession, verifyPassword } from './password'
 import { applyCommand, generateSite, parseRevision, siteHasInventedPrice } from './site'
@@ -131,6 +132,34 @@ test('brand kit zip contains svg and png', () => {
   assert.equal(png.subarray(0, 4).toString('hex'), '89504e47')
   const svg = execFileSync('unzip', ['-p', file, 'logos/symbol.svg'], { encoding: 'utf8' })
   assert.match(svg, /<svg/)
+})
+
+test('website export is static and does not include secrets', () => {
+  const brief = extractBrief(SAMPLE)
+  brief.allowProductsWithoutPhotos = true
+  const brand = generateBrand(brief)
+  const site = generateSite(brief, brand)
+  const zip = websiteZip({ brand, brief, site, versionId: 'v1', versionLabel: '1', assets: [] })
+  const dir = mkdtempSync(join(tmpdir(), 'lr-site-'))
+  const file = join(dir, 'site.zip')
+  writeFileSync(file, zip)
+  execFileSync('unzip', ['-t', file])
+  const listing = execFileSync('unzip', ['-l', file], { encoding: 'utf8' })
+  assert.match(listing, /index\.html/)
+  assert.match(listing, /README\.md/)
+  assert.match(listing, /site\.config\.js/)
+  assert.match(listing, /contact\.js/)
+  assert.match(listing, /package\.json/)
+  assert.match(listing, /brand\/logos\/symbol\.svg/)
+  const html = execFileSync('unzip', ['-p', file, 'index.html'], { encoding: 'utf8' })
+  assert.match(html, /wa\.me\/2348012345678/)
+  const products = execFileSync('unzip', ['-p', file, 'products/index.html'], { encoding: 'utf8' })
+  assert.match(products, /8000/)
+  assert.doesNotMatch(html, /SESSION_SECRET|sk-/)
+  const script = execFileSync('unzip', ['-p', file, 'contact.js'], { encoding: 'utf8' })
+  assert.match(script, /Nothing was sent/)
+  const config = execFileSync('unzip', ['-p', file, 'site.config.js'], { encoding: 'utf8' })
+  assert.match(config, /formEndpoint: ""/)
 })
 
 test('password and session round-trip', async () => {

@@ -156,7 +156,7 @@ export function SiteView({
         {enquirySlug ? (
           <EnquiryForm slug={enquirySlug} />
         ) : (
-          <p>The enquiry form delivers to the project inbox after this version is published.</p>
+          <p>This private preview does not send the form. The downloaded website sends it only after you set formEndpoint in site.config.js. Until then, the page says that nothing was sent.</p>
         )}
       </section>
     )

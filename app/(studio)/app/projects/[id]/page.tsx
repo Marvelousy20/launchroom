@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { requireUser } from '@/lib/auth'
 import { STAGE_LABEL } from '@/lib/domain'
-import { liveDeployment, nextStep, projectOwned } from '@/lib/records'
+import { nextStep, projectOwned } from '@/lib/records'
 import { readDb } from '@/lib/store'
 import { formatWhen } from '@/lib/text'
 
@@ -13,7 +13,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
   const owned = projectOwned(db, user.id, id)
   if (!owned) notFound()
   const step = nextStep(db, owned.project)
-  const live = liveDeployment(db, id)
   const enquiries = db.enquiries.filter((item) => item.projectId === id).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
   const jobs = db.jobs.filter((item) => item.projectId === id).slice(-3).reverse()
   return (
@@ -33,9 +32,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
         <Link className="btn btn-secondary" href={`/app/projects/${id}/brief`}>Brief</Link>
         <Link className="btn btn-secondary" href={`/app/projects/${id}/direction`}>Direction</Link>
         <Link className="btn btn-secondary" href={`/app/projects/${id}/preview`}>Preview</Link>
-        <Link className="btn btn-secondary" href={`/app/projects/${id}/publish`}>Publish</Link>
+        <Link className="btn btn-secondary" href={`/app/projects/${id}/export`}>Export</Link>
       </div>
-      {live ? <p className="text-sm">Live path: <a href={`/s/${live.slug}`}>/s/{live.slug}</a></p> : null}
       <section>
         <h2 className="text-xl">Recent jobs</h2>
         {jobs.length === 0 ? <p className="mt-2 text-sm text-muted">No generation has run yet.</p> : (
@@ -50,7 +48,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
       </section>
       <section>
         <h2 className="text-xl">Enquiries</h2>
-        {enquiries.length === 0 ? <p className="mt-2 text-sm text-muted">Messages from the published contact form will appear here.</p> : (
+        {enquiries.length === 0 ? <p className="mt-2 text-sm text-muted">The downloaded contact form does not send messages here. Connect your own form endpoint after export.</p> : (
           <ul className="mt-2 grid gap-3">
             {enquiries.map((item) => (
               <li key={item.id} className="rounded-xl border border-line p-3 text-sm">

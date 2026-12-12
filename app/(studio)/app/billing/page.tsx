@@ -15,8 +15,8 @@ export default async function BillingPage() {
       <h1 className="text-3xl">Billing</h1>
       <p className="mt-2 text-sm text-muted">
         {publishingOpen()
-          ? 'Checkout is closed, so this workspace is not charged. Publishing is available until a payment provider is connected.'
-          : 'Billing is marked on, but no payment provider is connected. Publishing is paused so the product does not take money for a charge it cannot process.'}
+          ? 'Checkout is closed, so this workspace is not charged. Website download is available until a payment provider is connected.'
+          : 'Billing is marked on, but no payment provider is connected. Website download is paused so the product does not take money for a charge it cannot process.'}
       </p>
       <div className="mt-6 grid gap-3 sm:grid-cols-3">
         <section className="rounded-2xl border border-line p-4">
@@ -25,11 +25,11 @@ export default async function BillingPage() {
         </section>
         <section className="rounded-2xl border border-line p-4">
           <h2 className="text-lg">Brand and website</h2>
-          <p className="mt-2 text-sm text-muted">Site, revisions and hosting on this server. Price not published.</p>
+          <p className="mt-2 text-sm text-muted">Site, revisions and a downloadable website. Price not published.</p>
         </section>
         <section className="rounded-2xl border border-line p-4">
-          <h2 className="text-lg">Website care</h2>
-          <p className="mt-2 text-sm text-muted">Later edits after launch. Price not published.</p>
+          <h2 className="text-lg">Further revisions</h2>
+          <p className="mt-2 text-sm text-muted">Return to a saved project, revise, and download again. Price not published.</p>
         </section>
       </div>
       <dl className="mt-6 grid gap-2 text-sm">

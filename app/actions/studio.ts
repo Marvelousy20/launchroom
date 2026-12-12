@@ -6,14 +6,12 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import type { ActionState } from '@/lib/action-state'
 import { interpretRevision } from '@/lib/ai'
-import { currentUser, publishingOpen, requestOrigin } from '@/lib/auth'
+import { currentUser } from '@/lib/auth'
 import { generateBrand } from '@/lib/brand'
-import { checksBlock, runChecks } from '@/lib/checks'
 import { briefSchema, missingFields, QUOTA, type BrandVersion, type SiteVersion } from '@/lib/domain'
-import { liveDeployment, projectOwned } from '@/lib/records'
+import { projectOwned } from '@/lib/records'
 import { applyCommand, generateSite, parseRevision } from '@/lib/site'
 import { readDb, updateDb, uploadPath } from '@/lib/store'
-import { slugify } from '@/lib/text'
 import { fieldErrors } from '@/lib/validate'
 
 function touch(project: { updatedAt: string; lastError: string | null }) {
@@ -351,137 +349,7 @@ export async function approveSite(formData: FormData): Promise<void> {
     db.audit.push({ id: randomUUID(), actorId: user.id, action: 'site.approve', projectId, createdAt: now })
     touch(owned.project)
   })
-  redirect(`/app/projects/${projectId}/publish`)
-}
-
-export async function publishSite(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  const user = await currentUser()
-  if (!user) return { error: 'Sign in again.' }
-  if (formData.get('confirm') !== 'yes') return { error: 'Confirm that this exact version should go live.' }
-  const projectId = String(formData.get('projectId') ?? '')
-  const snapshot = await readDb()
-  const owned = projectOwned(snapshot, user.id, projectId)
-  if (!owned?.project.brief) return { error: 'The project is missing.' }
-  const site = snapshot.siteVersions.find((item) => item.id === owned.project.currentSiteVersionId)
-  const brand = snapshot.brandVersions.find((item) => item.id === site?.brandVersionId)
-  if (!site || !brand) return { error: 'Build and approve a website first.' }
-  const items = runChecks({
-    brief: owned.project.brief,
-    brand,
-    site: site.document,
-    siteVersionId: site.id,
-    approvedSiteVersionId: owned.project.approvedSiteVersionId,
-    publishingOpen: publishingOpen(),
-    knownAssetIds: snapshot.assets.filter((asset) => asset.projectId === projectId).map((asset) => asset.id),
-  })
-  await updateDb((db) => {
-    db.checkRuns.push({ id: randomUUID(), projectId, siteVersionId: site.id, createdAt: new Date().toISOString(), items })
-    const project = db.projects.find((item) => item.id === projectId)
-    if (project) project.stage = 'checking'
-  })
-  if (checksBlock(items)) {
-    return { error: 'Publishing is blocked until the failed checks are fixed.' }
-  }
-  const previous = liveDeployment(snapshot, projectId)
-  let slug = owned.project.publishedSlug
-  const deploymentId = randomUUID()
-  await updateDb((db) => {
-    const fresh = projectOwned(db, user.id, projectId)
-    if (!fresh) return
-    if (!slug) {
-      const base = slugify(fresh.project.name)
-      let next = base
-      let n = 2
-      while (db.projects.some((item) => item.publishedSlug === next && item.id !== projectId)) {
-        next = `${base}-${n++}`
-      }
-      slug = next
-      fresh.project.publishedSlug = slug
-    }
-    const currentLive = db.deployments.find((item) => item.projectId === projectId && item.status === 'live')
-    if (currentLive) currentLive.status = 'replaced'
-    db.deployments.push({
-      id: deploymentId,
-      projectId,
-      siteVersionId: site.id,
-      slug: slug!,
-      status: 'live',
-      createdAt: new Date().toISOString(),
-      error: null,
-    })
-    fresh.project.stage = 'publishing'
-    touch(fresh.project)
-  })
-  if (!slug) return { error: 'A public address could not be reserved.' }
-  const origin = await requestOrigin()
-  const url = `${origin}/s/${slug}`
-  let verified = false
-  let reason = 'The live URL could not be confirmed.'
-  try {
-    const response = await fetch(url, { cache: 'no-store' })
-    const html = await response.text()
-    verified = response.ok && html.includes(`data-site-version="${site.id}"`)
-    if (!verified) reason = `The live URL responded with ${response.status} and did not serve the approved version.`
-  } catch {
-    reason = 'The server could not reach the published URL, so the previous live version was kept.'
-  }
-  if (!verified) {
-    await updateDb((db) => {
-      const deployment = db.deployments.find((item) => item.id === deploymentId)
-      if (deployment) {
-        deployment.status = 'failed'
-        deployment.error = reason
-      }
-      if (previous) {
-        const prior = db.deployments.find((item) => item.id === previous.id)
-        if (prior) prior.status = 'live'
-      }
-      const project = db.projects.find((item) => item.id === projectId)
-      if (project) {
-        project.stage = previous ? 'live' : 'site_review'
-        project.lastError = reason
-      }
-    })
-    return { error: reason }
-  }
-  await updateDb((db) => {
-    const project = db.projects.find((item) => item.id === projectId)
-    if (project) {
-      project.stage = 'live'
-      touch(project)
-    }
-    db.audit.push({
-      id: randomUUID(),
-      actorId: user.id,
-      action: 'site.publish',
-      projectId,
-      createdAt: new Date().toISOString(),
-    })
-  })
-  revalidatePath(`/s/${slug}`)
-  revalidatePath(`/app/projects/${projectId}/publish`)
-  return { message: `Published at ${url}` }
-}
-
-export async function rollbackSite(formData: FormData): Promise<void> {
-  const user = await currentUser()
-  if (!user) redirect('/login')
-  const projectId = String(formData.get('projectId') ?? '')
-  await updateDb((db) => {
-    const owned = projectOwned(db, user.id, projectId)
-    if (!owned) return
-    const history = db.deployments
-      .filter((item) => item.projectId === projectId && item.status === 'replaced')
-      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-    const target = history[0]
-    if (!target) return
-    const current = db.deployments.find((item) => item.projectId === projectId && item.status === 'live')
-    if (current) current.status = 'replaced'
-    target.status = 'live'
-    owned.project.stage = 'live'
-    touch(owned.project)
-  })
-  redirect(`/app/projects/${projectId}/publish`)
+  redirect(`/app/projects/${projectId}/export`)
 }
 
 export async function deleteAsset(formData: FormData): Promise<void> {

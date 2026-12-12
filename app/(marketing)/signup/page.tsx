@@ -11,7 +11,7 @@ export default function SignUpPage() {
   return (
     <article className="wrap max-w-lg py-12">
       <h1 className="text-4xl">Create an account</h1>
-      <p className="mt-2 text-muted">The account holds your projects, approvals and published pages.</p>
+      <p className="mt-2 text-muted">The account holds your projects, approvals and downloads.</p>
       <div className="mt-6">
         <Suspense fallback={<p>Loading…</p>}>
           <Form />

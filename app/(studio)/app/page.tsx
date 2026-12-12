@@ -18,7 +18,7 @@ export default async function ProjectsPage() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-3xl">Projects</h1>
-          <p className="text-sm text-muted">Each project is one business, from the brief to the live page.</p>
+          <p className="text-sm text-muted">Each project is one business, from the brief to a website you can download.</p>
         </div>
         <Link className="btn btn-primary" href="/app/projects/new">New project</Link>
       </div>

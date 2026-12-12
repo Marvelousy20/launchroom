@@ -1,6 +1,6 @@
 # Launchroom Studio
 
-Self-service studio for turning a business description into an approved brand and a published website. The founder supplies the facts and approvals. Launchroom produces the mark, the pages and the live URL.
+Self-service studio for turning a business description into an approved brand and a website you can download. The founder supplies the facts and approvals. Launchroom produces the mark, the pages and the files. You deploy them yourself.
 
 ## Run
 
@@ -27,11 +27,11 @@ npm run build
 - Original SVG marks, palette, type direction and page plan
 - A responsive website built only from the saved brief
 - Natural-language revisions for palette, symbol, price emphasis, product order, about length and quoted headlines
-- Immutable versions, approval of an exact version, launch checks, publish, rollback and brand-kit download
-- Enquiry messages stored on the project
+- Immutable versions, approval of an exact version, launch checks, and a static website download
+- Brand-kit files inside that download, and a separate brand-kit download
 - Contact messages stored in the support inbox
 
-Published sites are served at `/s/[slug]` on this same server. Custom domains, card payments and a separate database are not connected.
+The website zip is HTML, CSS, the images used on the site, and a README. It does not call Launchroom. The contact form sends only after `formEndpoint` is set in `site.config.js`. Hosting, domain registration and DNS are not part of the product. Card payments and a separate database are not connected.
 
 ## Environment
 
@@ -47,7 +47,7 @@ No secret has a default value in the repository. If a variable is unset, the rel
 | `MAIL_FROM` | Required with Resend. The from address Resend will accept. |
 | `CONTACT_INBOX` | Required with Resend. Where contact-form copies are sent. |
 | `OPERATOR_EMAIL` | Optional. The account email that can open `/app/support`. |
-| `BILLING_ENABLED` | Set to `true` only when a payment provider exists. Publishing then stays closed, because this build does not take payment. |
+| `BILLING_ENABLED` | Set to `true` only when a payment provider exists. Website download then stays closed, because this build does not take payment. |
 
 Data is stored in `data/db.json` and `data/uploads/`. That directory is local to one server and is not committed. It is not a multi-instance or serverless database. PostgreSQL is the intended production store and is not wired in this build.
 
@@ -57,7 +57,7 @@ Data is stored in `data/db.json` and `data/uploads/`. That directory is local to
 - A payment provider
 - The operator email, mail from-address and support inbox
 - Governing law and any Nigeria Data Protection Act registration
-- Custom domain hosting
+- A payment provider, if download should later require payment
 - A production database and object store
 
 Prices are intentionally unpublished. Checkout is closed.

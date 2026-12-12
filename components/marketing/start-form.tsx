@@ -9,7 +9,7 @@ function Submit() {
   const { pending } = useFormStatus()
   return (
     <button className="btn btn-primary" type="submit" disabled={pending}>
-      {pending ? 'Starting…' : 'Launch your business'}
+      {pending ? 'Starting…' : 'Create your website'}
     </button>
   )
 }

@@ -176,7 +176,7 @@ export function BriefForm({
         </div>
         <label className="mt-3 flex min-h-11 items-center gap-2 text-sm">
           <input type="checkbox" checked={draft.allowProductsWithoutPhotos} onChange={(event) => patch('allowProductsWithoutPhotos', event.target.checked)} />
-          Publish products without photos. No stock image will be added.
+          Export products without photos. No stock image will be added.
         </label>
       </div>
       <div>

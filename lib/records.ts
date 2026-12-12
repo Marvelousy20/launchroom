@@ -26,7 +26,6 @@ export function nextStep(db: Database, project: Project): NextStep {
   const base = `/app/projects/${project.id}`
   const brand = db.brandVersions.find((item) => item.id === project.currentBrandVersionId) ?? null
   const site = db.siteVersions.find((item) => item.id === project.currentSiteVersionId) ?? null
-  const live = liveDeployment(db, project.id)
   if (project.lastError && project.stage === 'failed') {
     return { href: `${base}/brief`, label: 'Review and try again', detail: project.lastError }
   }
@@ -49,12 +48,13 @@ export function nextStep(db: Database, project: Project): NextStep {
   if (project.approvedSiteVersionId !== site.id) {
     return {
       href: `${base}/preview`,
-      label: live ? 'Review the draft' : 'Review the website',
-      detail: live ? 'The live site stays as it is until you approve and publish this draft.' : 'Approve this exact version, or ask for one change.',
+      label: 'Review the website',
+      detail: 'Approve this exact version, or ask for one change. The download waits for that approval.',
     }
   }
-  if (!live || live.siteVersionId !== site.id) {
-    return { href: `${base}/publish`, label: live ? 'Publish the approved draft' : 'Check and publish', detail: 'Publishing runs the launch checks against the approved version.' }
+  return {
+    href: `${base}/export`,
+    label: 'Check and download',
+    detail: 'Launch checks run against this approved version. You then download the website and brand files.',
   }
-  return { href: `${base}/publish`, label: 'Open the live site', detail: 'This approved version is the one visitors see.' }
 }

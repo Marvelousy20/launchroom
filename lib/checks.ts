@@ -35,7 +35,7 @@ export function runChecks(input: {
 
   if (input.site.pages.some((page) => page.slug === 'contact')) {
     pass('contact', 'Contact page', 'Contact is a separate page.')
-  } else fail('contact', 'Contact page', 'Add a contact page before publishing.')
+  } else fail('contact', 'Contact page', 'Add a contact page before downloading.')
 
   const slugs = new Set(input.site.pages.map((page) => page.slug))
   const broken = input.site.navigation.filter((item) => !slugs.has(item.slug))
@@ -49,10 +49,10 @@ export function runChecks(input: {
 
   if (input.approvedSiteVersionId === input.siteVersionId) {
     pass('approval', 'Approval', 'This exact version is approved.')
-  } else fail('approval', 'Approval', 'Approve this exact version before publishing. A newer edit needs a new approval.')
+  } else fail('approval', 'Approval', 'Approve this exact version before downloading. A newer edit needs a new approval.')
 
-  if (input.publishingOpen) pass('entitlement', 'Publishing access', 'Checkout is closed, so publishing is included on this server.')
-  else fail('entitlement', 'Publishing access', 'Billing is enabled, but no payment provider is connected. Publishing stays closed.')
+  if (input.publishingOpen) pass('entitlement', 'Download access', 'Checkout is closed, so the website download is included on this server.')
+  else fail('entitlement', 'Download access', 'Billing is enabled, but no payment provider is connected. Download stays closed.')
 
   const failedPair = input.brand.pairings.find((pairing) => !pairing.pass || contrast(pairing.background, pairing.foreground) < 4.5)
   if (!failedPair) pass('contrast', 'Contrast', 'Stored text and background pairings meet WCAG AA.')
@@ -61,13 +61,13 @@ export function runChecks(input: {
   if (input.site.cta.kind === 'whatsapp') {
     if (normalizeWhatsapp(input.site.cta.whatsappNumber ?? '')) {
       pass('whatsapp', 'WhatsApp destination', 'The order button uses the number from the brief.')
-    } else fail('whatsapp', 'WhatsApp destination', 'Add a valid WhatsApp number before publishing this action.')
+    } else fail('whatsapp', 'WhatsApp destination', 'Add a valid WhatsApp number before downloading this action.')
   } else if (input.site.cta.kind === 'booking') {
     if (normalizeHttpsUrl(input.site.cta.bookingUrl ?? '')) {
       pass('booking', 'Booking link', 'The booking button uses the https link you supplied.')
-    } else fail('booking', 'Booking link', 'Add an https link to a booking service you already use.')
+    } else fail('booking', 'Booking link', 'Add an https link to a booking service you already use before downloading.')
   } else {
-    pass('enquiry', 'Enquiry form', 'The form stores messages in this project. It does not pretend to send email unless email delivery is configured.')
+    pass('enquiry', 'Enquiry form', 'The downloaded form does not send until you set formEndpoint in site.config.js. It will not pretend a message was delivered.')
   }
 
   const catalogue = input.site.pages.flatMap((page) => page.sections).filter((section) => section.type === 'catalogue')
@@ -84,9 +84,9 @@ export function runChecks(input: {
 
   const missingPhoto = [...unique.values()].filter((product) => !product.imageAssetId)
   if (missingPhoto.length && !input.brief.allowProductsWithoutPhotos) {
-    fail('photos', 'Product photos', 'Add a photo for each product, or confirm in the brief that products may be published without photos.')
+    fail('photos', 'Product photos', 'Add a photo for each product, or confirm in the brief that products may be exported without photos.')
   } else if (missingPhoto.length) {
-    warn('photos', 'Product photos', 'You confirmed that products may be published without photos. No stock images were added.')
+    warn('photos', 'Product photos', 'You confirmed that products may be exported without photos. No stock images were added.')
   } else if (unique.size) pass('photos', 'Product photos', 'Each product uses an uploaded photo.')
 
   const unknownAssets = [...unique.values()].filter(
@@ -103,12 +103,12 @@ export function runChecks(input: {
   warn(
     'mobile',
     'Mobile preview',
-    'Templates wrap text and collapse navigation. Review the mobile frame before you publish. This check does not measure a device.',
+    'Templates wrap text and collapse navigation. Review the mobile frame before you download. This check does not measure a device.',
   )
-  warn(
-    'domain',
-    'Address',
-    'Publishing uses a path on this Launchroom server. Custom domain DNS is not available yet.',
+  pass(
+    'portable',
+    'Portable files',
+    'The download is static HTML, CSS and the images used on the site. It does not call Launchroom. You choose where to deploy it.',
   )
   pass('metadata', 'Metadata', 'The public page title and description come from the business name and offer.')
   return items

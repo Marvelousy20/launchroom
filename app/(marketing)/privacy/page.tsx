@@ -26,13 +26,13 @@ export default function PrivacyPage() {
         <p className="mt-2 text-muted">Creating an account stores your name, email and a password hash. The password itself is not stored. A signed session cookie keeps you signed in. Password reset tokens are stored as hashes and expire after one hour.</p>
       </section>
       <section id="projects" className="mt-6">
-        <h2 className="text-2xl">Projects, files and published sites</h2>
-        <p className="mt-2 text-muted">Briefs, generated brands, site versions, approvals and enquiries sent through a published site are stored on the server. Images you upload are stored as files and are private until a published page references them. Deleting the account removes the user, projects, uploads and published pages from this server.</p>
+        <h2 className="text-2xl">Projects, files and downloads</h2>
+        <p className="mt-2 text-muted">Briefs, generated brands, site versions and approvals are stored on the server so you can return and download an updated version. Images you upload stay in the project and are included in a website download only when that site uses them. Deleting the account removes the user, projects and uploads from this server. A website you already downloaded is no longer on this server.</p>
         <p className="mt-2 text-muted">You can download a JSON export of your account data from Settings. The export does not include the password hash.</p>
       </section>
       <section id="support" className="mt-6">
         <h2 className="text-2xl">Support and enquiries</h2>
-        <p className="mt-2 text-muted">The contact form stores your name, email, optional phone, topic and message, plus the network address used for rate limiting. If the operator has configured email delivery, a copy can be sent to the operator’s inbox. Published business sites store enquiry messages in that project so the founder can read them.</p>
+        <p className="mt-2 text-muted">The Launchroom contact form stores your name, email, optional phone, topic and message, plus the network address used for rate limiting. If the operator has configured email delivery, a copy can be sent to the operator’s inbox. A downloaded business website does not send its contact form back to Launchroom. That form sends only to an address you configure after download.</p>
       </section>
       <section id="ai" className="mt-6">
         <h2 className="text-2xl">AI and other processors</h2>

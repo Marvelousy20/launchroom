@@ -76,7 +76,7 @@ export function MobileNav() {
               Sign in
             </Link>
             <Link className="btn btn-primary" href="/signup" onClick={() => setOpen(false)}>
-              Launch your business
+              Create your website
             </Link>
           </div>
         </div>
@@ -111,7 +111,7 @@ export function SiteHeader() {
             Sign in
           </Link>
           <Link className="btn btn-primary" href="/signup">
-            Launch your business
+            Create your website
           </Link>
         </div>
         <MobileNav />
@@ -127,7 +127,7 @@ export function SiteFooter() {
         <div>
           <p className="font-[family-name:var(--font-display)] text-lg">Launchroom Studio</p>
           <p className="mt-2 max-w-xs text-sm text-muted">
-            Describe a business, approve a brand, and publish a website. The founder decides. The studio produces.
+            Describe a business, approve a brand, and download a website you can deploy yourself. The founder decides. The studio produces.
           </p>
         </div>
         <div>

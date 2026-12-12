@@ -31,8 +31,8 @@ export const STAGE_LABEL: Record<Stage, string> = {
   site_review: 'Site review',
   revising: 'Revising',
   checking: 'Checking',
-  publishing: 'Publishing',
-  live: 'Live',
+  publishing: 'Ready to export',
+  live: 'Exported',
   failed: 'Failed',
 }
 
