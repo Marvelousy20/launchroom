@@ -211,7 +211,7 @@ function readme(brief: Brief, brand: BrandDirection, versionLabel: string): stri
   return `Website export for ${brief.businessName}
 Version: ${versionLabel}
 
-This folder is a static website. The public pages do not call lauunchroom, and they do not include API keys or account credentials.
+This folder is a static website. The public pages do not call Lauunchroom, and they do not include API keys or account credentials.
 
 What's inside
 - index.html and one folder per additional page
@@ -230,7 +230,7 @@ Open index.html in a browser, or from this folder run:
 That serves the folder at http://localhost:4173. Subpages use relative links, so a local server is the reliable way to click through.
 
 Deploy it yourself
-lauunchroom does not host this website, register a domain, or manage DNS. Upload this folder to any static host you choose, such as Netlify, Cloudflare Pages, GitHub Pages, or an S3-compatible bucket. There is no build step. Point your domain at that host using the host's own instructions.
+Lauunchroom does not host this website, register a domain, or manage DNS. Upload this folder to any static host you choose, such as Netlify, Cloudflare Pages, GitHub Pages, or an S3-compatible bucket. There is no build step. Point your domain at that host using the host's own instructions.
 
 Contact form
 The form does not send until you edit site.config.js:
@@ -263,7 +263,7 @@ export function websiteEntries(input: {
     { name: 'package.json', data: Buffer.from(`${JSON.stringify({
       name: slugify(input.brief.businessName),
       private: true,
-      description: 'Static website exported from lauunchroom. Public pages do not call lauunchroom.',
+      description: 'Static website exported from Lauunchroom. Public pages do not call Lauunchroom.',
       scripts: { start: 'python3 -m http.server 4173' },
       dependencies: {},
     }, null, 2)}\n`) },

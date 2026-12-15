@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
-export const metadata: Metadata = { title: 'Features', description: 'What lauunchroom can produce today.' }
+export const metadata: Metadata = { title: 'Features', description: 'What Lauunchroom can produce today.' }
 
 export default function FeaturesPage() {
   return (
@@ -14,7 +14,7 @@ export default function FeaturesPage() {
       <div className="mt-8 grid gap-4 lg:grid-cols-12">
         <section className="rounded-2xl border border-line bg-surface p-5 lg:col-span-7">
           <h2 className="text-2xl">Brand creation</h2>
-          <p className="mt-2 text-muted">From your brief, lauunchroom draws a symbol, wordmark, reversed wordmark and monogram, plus a palette with hex values and contrast pairings. Type is chosen from a small set of SIL Open Font License families. Font files are not put in the download.</p>
+          <p className="mt-2 text-muted">From your brief, Lauunchroom draws a symbol, wordmark, reversed wordmark and monogram, plus a palette with hex values and contrast pairings. Type is chosen from a small set of SIL Open Font License families. Font files are not put in the download.</p>
         </section>
         <section className="rounded-2xl bg-surface-secondary p-5 lg:col-span-5">
           <h2 className="text-2xl">Copy</h2>

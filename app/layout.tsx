@@ -26,8 +26,8 @@ const instrument = Instrument_Serif({
 
 export const metadata: Metadata = {
   title: {
-    default: 'lauunchroom',
-    template: '%s · lauunchroom',
+    default: 'Lauunchroom',
+    template: '%s · Lauunchroom',
   },
   description:
     'Describe your business and let AI create your brand identity, imagery, website copy and a complete website you can download and make your own.',

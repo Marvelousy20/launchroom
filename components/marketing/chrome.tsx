@@ -94,7 +94,7 @@ export function SiteHeader() {
             <rect width="32" height="32" rx="8" fill="#B93D22" />
             <path d="M9 23V9h9.2a4.2 4.2 0 0 1 0 8.4H9" fill="none" stroke="#fff" strokeWidth="2.2" />
           </svg>
-          <span className="font-[family-name:var(--font-display)]">lauunchroom</span>
+          <span className="font-[family-name:var(--font-display)]">Lauunchroom</span>
         </Link>
         <nav className="hidden items-center gap-5 lg:flex" aria-label="Primary">
           {links.map((link) => (
@@ -123,7 +123,7 @@ export function SiteFooter() {
     <footer className="border-t border-line">
       <div className="wrap grid gap-8 py-10 sm:grid-cols-3">
         <div>
-          <p className="font-[family-name:var(--font-display)] text-lg">lauunchroom</p>
+          <p className="font-[family-name:var(--font-display)] text-lg">Lauunchroom</p>
           <p className="mt-2 max-w-xs text-sm text-muted">
             Describe a business, approve a brand, and download a website you can deploy yourself. The founder decides. The studio produces.
           </p>
@@ -146,7 +146,7 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-      <div className="wrap border-t border-line py-4 text-sm text-muted">© 2026 lauunchroom</div>
+      <div className="wrap border-t border-line py-4 text-sm text-muted">© 2026 Lauunchroom</div>
     </footer>
   )
 }

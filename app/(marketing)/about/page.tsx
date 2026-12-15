@@ -3,11 +3,11 @@ import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'lauunchroom helps a founder create a brand and a website they can download and deploy themselves.',
+  description: 'Lauunchroom helps a founder create a brand and a website they can download and deploy themselves.',
 }
 
 const principles = [
-  ['The founder directs', 'Creative decisions stay with the person who owns the business. lauunchroom executes the production.'],
+  ['The founder directs', 'Creative decisions stay with the person who owns the business. Lauunchroom executes the production.'],
   ['No invented facts', 'Products, prices, reviews, addresses and hours appear only when the founder supplies them.'],
   ['Approval before download', 'A download is a specific approved version. Later edits stay in draft until they are approved and exported again.'],
   ['Honest scope', 'Enquiry forms, WhatsApp links and links to an existing booking service are supported. Checkout and native scheduling are not claimed.'],
@@ -17,7 +17,7 @@ export default function AboutPage() {
   return (
     <article>
       <section className="wrap py-12 lg:py-16">
-        <p className="text-sm font-semibold text-muted">About lauunchroom</p>
+        <p className="text-sm font-semibold text-muted">About Lauunchroom</p>
         <h1 className="mt-3 max-w-[18ch] text-[clamp(36px,5vw,60px)]">
           A founder should be able to <span className="serif italic">own</span> a brand and a website without becoming a designer or hiring a studio for every page.
         </h1>
@@ -30,7 +30,7 @@ export default function AboutPage() {
           </div>
           <div>
             <h2 className="text-[clamp(26px,3vw,36px)]">The approach</h2>
-            <p className="mt-3 text-muted">lauunchroom starts with Nigerian small-business founders and stays usable elsewhere. You describe the business. The studio asks what it must not guess, proposes a direction, builds the site from that direction, and gives you the approved files to deploy yourself.</p>
+            <p className="mt-3 text-muted">Lauunchroom starts with Nigerian small-business founders and stays usable elsewhere. You describe the business. The studio asks what it must not guess, proposes a direction, builds the site from that direction, and gives you the approved files to deploy yourself.</p>
           </div>
         </div>
       </section>

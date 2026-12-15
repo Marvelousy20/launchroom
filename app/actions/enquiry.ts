@@ -38,5 +38,5 @@ export async function submitEnquiry(_prev: ActionState, formData: FormData): Pro
     return true
   })
   if (!saved) return { error: 'This form is not accepting messages.' }
-  return { message: 'Your message has been delivered to this business’s lauunchroom inbox.' }
+  return { message: 'Your message has been delivered to this business’s Lauunchroom inbox.' }
 }
