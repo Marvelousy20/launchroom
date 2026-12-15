@@ -3,12 +3,14 @@ import Link from 'next/link'
 import { Compass, Download, LayoutTemplate, MessageSquareText, PenLine } from 'lucide-react'
 import { MaisonShowcase } from '@/components/marketing/maison-showcase'
 import { StartForm } from '@/components/marketing/start-form'
+import { publicMetadata } from '@/lib/branding'
+import { PLANS, planHref, planPrice, pricingSummary } from '@/lib/plans'
 
-export const metadata: Metadata = {
-  title: 'Your business. Your brand. Your website.',
-  description:
-    'Describe your business and let AI create your brand identity, imagery, website copy and a complete website you can download and make your own.',
-}
+export const metadata: Metadata = publicMetadata(
+  '/',
+  'Your business. Your brand. Your website.',
+  'Describe your business and let AI create your brand identity, website copy and a complete website you can download and make your own.',
+)
 
 const steps = [
   {
@@ -27,7 +29,7 @@ const steps = [
     tone: 'build',
     icon: LayoutTemplate,
     title: 'Build',
-    body: 'AI creates your website, imagery and copy.',
+    body: 'Launchroom builds the website, copy and brand marks from your brief.',
   },
   {
     tone: 'revise',
@@ -55,7 +57,7 @@ export default function HomePage() {
               <span className="serif italic text-persimmon">Your website.</span>
             </h1>
             <p className="mt-4 max-w-[42ch] text-[17px] text-muted">
-              Describe your business and let AI create your brand identity, imagery, website copy and a complete website you can download and make your own.
+              Describe your business and let AI create your brand identity, website copy and a complete website you can download and make your own.
             </p>
             <StartForm />
           </div>
@@ -66,7 +68,7 @@ export default function HomePage() {
       </section>
 
       <section className="wrap py-12 lg:py-16">
-        <h2 className="text-[clamp(28px,4vw,40px)]">Five steps. You decide, Lauunchroom produces.</h2>
+        <h2 className="text-[clamp(28px,4vw,40px)]">Five steps. You decide, Launchroom produces.</h2>
         <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {steps.map((step, index) => {
             const Icon = step.icon
@@ -89,7 +91,7 @@ export default function HomePage() {
           <div className="lg:col-span-7">
             <h2 className="text-[clamp(28px,4vw,40px)]">Built by AI. Directed by you.</h2>
             <p className="mt-3 max-w-[52ch] text-muted">
-              Lauunchroom draws an original symbol, wordmark, monogram, palette and type pairing from the brief. You can ask for it to be warmer, quieter, or a different mark before the website is built.
+              Launchroom draws an original symbol, wordmark, monogram, palette and type pairing from the brief. You can ask for it to be warmer, quieter, or a different mark before the website is built.
             </p>
             <Link className="btn btn-secondary mt-5" href="/features">See what is included</Link>
           </div>
@@ -117,7 +119,7 @@ export default function HomePage() {
           {[
             ['Enquiry', 'The downloaded contact form sends only after you connect an https form service. The README shows where to set it.'],
             ['WhatsApp catalogue', 'Each product can open a message to a number you supply, with the product name in the text. The link keeps working after download.'],
-            ['Booking link', 'A button can point at a booking service you already use. Lauunchroom does not run the calendar.'],
+            ['Booking link', 'A button can point at a booking service you already use. Launchroom does not run the calendar.'],
           ].map(([title, body]) => (
             <article key={title} className="rounded-2xl bg-surface-secondary p-4">
               <h3 className="text-xl">{title}</h3>
@@ -131,14 +133,31 @@ export default function HomePage() {
       </section>
 
       <section className="wrap pb-12 lg:pb-16">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="text-[clamp(28px,4vw,40px)]">Pricing</h2>
+          <Link className="nav-link" href="/pricing">Compare plans</Link>
+        </div>
+        <div className="mt-6 grid gap-4 lg:grid-cols-3">
+          {PLANS.map((plan) => (
+            <article key={plan.id} className="rounded-2xl border border-line bg-surface p-5" data-recommended={plan.recommended ? 'true' : undefined}>
+              <h3 className="text-xl">{plan.name}</h3>
+              <p className="mt-2 font-[family-name:var(--font-display)] text-3xl">{planPrice(plan)}</p>
+              <p className="mt-2 text-sm text-muted">{plan.blurb}</p>
+              <Link className={`btn mt-4 ${plan.recommended ? 'btn-primary' : 'btn-secondary'}`} href={planHref(plan)}>{plan.cta}</Link>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="wrap pb-12 lg:pb-16">
         <h2 className="text-[clamp(28px,4vw,40px)]">Questions</h2>
         <div className="mt-4 border-b border-line">
           {[
             ['What do I actually receive?', 'An approved brand direction with SVG logos and a PNG symbol, plus a responsive website you can download. The zip includes the pages, styling, images used on the site, brand files and a README for running it locally and deploying it yourself.'],
-            ['Who writes the facts?', 'You do. Lauunchroom will not invent products, prices, reviews, addresses or opening hours.'],
-            ['Does Lauunchroom host the website?', 'No. You download the approved site and deploy it with a provider you choose. Lauunchroom does not register domains or manage DNS.'],
+            ['Who writes the facts?', 'You do. Launchroom will not invent products, prices, reviews, addresses or opening hours.'],
+            ['Does Launchroom host the website?', 'No. You download the approved site and deploy it with a provider you choose. Launchroom does not register domains or manage DNS.'],
             ['Is the name cleared as a trademark?', 'No. You review the name and mark before you rely on them.'],
-            ['When do I pay?', 'Checkout is not open. Lauunchroom does not charge until approved prices and a payment provider are in place.'],
+            ['What does it cost?', `${pricingSummary()} The full comparison is on the pricing page.`],
           ].map(([q, a]) => (
             <details key={q} className="faq">
               <summary>
@@ -155,7 +174,7 @@ export default function HomePage() {
         <div className="signature grain rounded-2xl p-2">
           <div className="rounded-xl bg-surface px-5 py-8 sm:px-8">
             <h2 className="max-w-[18ch] text-[clamp(28px,4vw,44px)]">Create, customise and take ownership.</h2>
-            <p className="mt-3 max-w-[48ch] text-muted">Bring the offer, the audience and the action you want. Lauunchroom will not fill the gaps with fiction.</p>
+            <p className="mt-3 max-w-[48ch] text-muted">Bring the offer, the audience and the action you want. Launchroom will not fill the gaps with fiction.</p>
             <Link className="btn btn-primary mt-5" href="/signup">Create your website</Link>
           </div>
         </div>

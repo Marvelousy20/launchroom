@@ -51,8 +51,8 @@ export function runChecks(input: {
     pass('approval', 'Approval', 'This exact version is approved.')
   } else fail('approval', 'Approval', 'Approve this exact version before downloading. A newer edit needs a new approval.')
 
-  if (input.publishingOpen) pass('entitlement', 'Download access', 'Checkout is closed, so the website download is included on this server.')
-  else fail('entitlement', 'Download access', 'Billing is enabled, but no payment provider is connected. Download stays closed.')
+  if (input.publishingOpen) pass('entitlement', 'Download access', 'This workspace can download the approved website.')
+  else fail('entitlement', 'Download access', 'Download is paused on this workspace. Request a plan from Pricing.')
 
   const failedPair = input.brand.pairings.find((pairing) => !pairing.pass || contrast(pairing.background, pairing.foreground) < 4.5)
   if (!failedPair) pass('contrast', 'Contrast', 'Stored text and background pairings meet WCAG AA.')
@@ -108,7 +108,7 @@ export function runChecks(input: {
   pass(
     'portable',
     'Portable files',
-    'The download is static HTML, CSS and the images used on the site. It does not call Lauunchroom. You choose where to deploy it.',
+    'The download is static HTML, CSS and the images used on the site. It does not call Launchroom. You choose where to deploy it.',
   )
   pass('metadata', 'Metadata', 'The public page title and description come from the business name and offer.')
   return items

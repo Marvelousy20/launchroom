@@ -169,8 +169,8 @@ export function generateSite(brief: Brief, brand: BrandDirection): SiteDocument 
           heading: 'Contact',
           intro:
             cta.kind === 'enquiry'
-              ? 'The form delivers to this business’s Lauunchroom inbox.'
-              : 'Use the action below, or send a message to the Lauunchroom inbox for this business.',
+              ? 'The form delivers to this business’s Launchroom inbox.'
+              : 'Use the action below, or send a message to the Launchroom inbox for this business.',
         },
         ...(rows.length ? [{ type: 'details' as const, heading: 'Details you supplied', rows }] : []),
       ],

@@ -106,12 +106,12 @@ export async function requestReset(_prev: ActionState, formData: FormData): Prom
   const origin = await requestOrigin()
   const url = `${origin}/reset-password?token=${encodeURIComponent(token)}`
   if (emailReady) {
-    const sent = await sendEmail(user.email, 'Reset your Lauunchroom password', `Reset your password:\n${url}\n\nThis link expires in one hour.`)
+    const sent = await sendEmail(user.email, 'Reset your Launchroom password', `Reset your password:\n${url}\n\nThis link expires in one hour.`)
     if (!sent) return { error: 'The reset link could not be emailed. Use the contact form and choose Account access.' }
     return { message: generic }
   }
   if (process.env.NODE_ENV === 'development') {
-    return { message: 'Email delivery is not configured. This development server is showing the reset link.', devResetUrl: url }
+    return { message: 'Email is not sending from this server, so the reset link is shown here.', devResetUrl: url }
   }
   return { message: 'Password reset email is not available because no mail provider is configured. Use the contact form and choose Account access.' }
 }

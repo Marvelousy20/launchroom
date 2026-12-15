@@ -16,7 +16,7 @@ export async function createProjectFor(
       if (!workspace) return { ok: false as const, error: 'The workspace is missing.' }
       const count = db.projects.filter((item) => item.workspaceId === workspace.id).length
       if (count >= QUOTA.projects) {
-        return { ok: false as const, error: `This workspace is limited to ${QUOTA.projects} projects while checkout is closed.` }
+        return { ok: false as const, error: `This workspace is limited to ${QUOTA.projects} projects.` }
       }
       const now = new Date().toISOString()
       const project: Project = {

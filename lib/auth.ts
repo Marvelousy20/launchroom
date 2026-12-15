@@ -78,7 +78,7 @@ export async function requestOrigin(): Promise<string> {
 export function providers() {
   return {
     ai: Boolean(process.env.OPENAI_API_KEY),
-    email: Boolean(process.env.RESEND_API_KEY && process.env.MAIL_FROM && process.env.CONTACT_INBOX),
+    email: Boolean(process.env.RESEND_API_KEY && process.env.MAIL_FROM),
     billingEnabled: process.env.BILLING_ENABLED === 'true',
     operator: Boolean(process.env.OPERATOR_EMAIL),
   }

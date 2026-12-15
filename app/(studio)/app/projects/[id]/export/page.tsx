@@ -36,7 +36,7 @@ export default async function ExportPage({ params }: { params: Promise<{ id: str
     <div className="grid max-w-3xl gap-5">
       <div>
         <h1 className="text-3xl">Export</h1>
-        <p className="mt-2 text-sm text-muted">Checks run against version {site.version}. Warnings do not block the download. Failures do. Lauunchroom does not host the site after you download it.</p>
+        <p className="mt-2 text-sm text-muted">Checks run against version {site.version}. Warnings do not block the download. Failures do. Launchroom does not host the site after you download it.</p>
       </div>
       <ExportPanel projectId={id} blocked={checksBlock(items)} items={items} />
       <p className="text-sm text-muted">You can come back, ask for another change, approve the new version, and download again. The private preview stays available while you do.</p>

@@ -1,11 +1,14 @@
 import type { MetadataRoute } from 'next'
+import { SITE_URL } from '@/lib/branding'
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/app', '/preview', '/api'],
+      disallow: ['/app', '/preview', '/api', '/s/', '/login', '/signup', '/forgot-password', '/reset-password'],
     },
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   }
 }

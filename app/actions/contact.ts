@@ -4,7 +4,7 @@ import { randomUUID } from 'crypto'
 import type { ActionState } from '@/lib/action-state'
 import { clientIp, providers } from '@/lib/auth'
 import { contactSchema } from '@/lib/domain'
-import { sendEmail } from '@/lib/mail'
+import { SUPPORT_EMAIL, sendEmail } from '@/lib/mail'
 import { tooMany, updateDb } from '@/lib/store'
 import { fieldErrors } from '@/lib/validate'
 
@@ -33,16 +33,16 @@ export async function submitContact(_prev: ActionState, formData: FormData): Pro
       ip,
     })
   })
-  if (providers().email && process.env.CONTACT_INBOX) {
-    await sendEmail(
-      process.env.CONTACT_INBOX,
-      `Lauunchroom support: ${parsed.data.category}`,
-      `${parsed.data.name} <${parsed.data.email}>\n${parsed.data.phone}\n\n${parsed.data.message}`,
-    )
-  }
+  const emailed = providers().email
+    ? await sendEmail(
+        SUPPORT_EMAIL,
+        `Launchroom support: ${parsed.data.category}`,
+        `${parsed.data.name} <${parsed.data.email}>\n${parsed.data.phone}\n\n${parsed.data.message}`,
+      )
+    : false
   return {
-    message: providers().email
-      ? 'Your message is stored in the support inbox and a copy was sent to the operator.'
-      : 'Your message is stored in the Lauunchroom support inbox. This deployment does not publish an email address or a response time.',
+    message: emailed
+      ? `Your message was sent to ${SUPPORT_EMAIL}.`
+      : `Your message is saved. Email was not sent from this form. Write to ${SUPPORT_EMAIL} if you need a reply now.`,
   }
 }

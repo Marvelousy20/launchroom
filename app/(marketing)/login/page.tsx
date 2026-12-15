@@ -1,6 +1,9 @@
 import { Suspense } from 'react'
 import { peekBrief } from '@/lib/auth'
 import { SignInForm } from '@/components/auth-forms'
+import { privateMetadata } from '@/lib/branding'
+
+export const metadata = { ...privateMetadata, title: 'Sign in' }
 
 async function Form() {
   const saved = (await peekBrief()).length > 0

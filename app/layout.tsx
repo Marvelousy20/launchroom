@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Instrument_Serif, Manrope, Space_Grotesk } from 'next/font/google'
+import { SITE_NAME, SITE_URL } from '@/lib/branding'
 import './globals.css'
 
 const spaceGrotesk = Space_Grotesk({
@@ -24,13 +25,31 @@ const instrument = Instrument_Serif({
   display: 'swap',
 })
 
+const description =
+  'Describe your business and let AI create your brand identity, website copy and a complete website you can download and make your own.'
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Lauunchroom',
-    template: '%s · Lauunchroom',
+    default: SITE_NAME,
+    template: `%s · ${SITE_NAME}`,
   },
-  description:
-    'Describe your business and let AI create your brand identity, imagery, website copy and a complete website you can download and make your own.',
+  description,
+  applicationName: SITE_NAME,
+  openGraph: {
+    type: 'website',
+    siteName: SITE_NAME,
+    title: SITE_NAME,
+    description,
+    url: SITE_URL,
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: SITE_NAME }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_NAME,
+    description,
+    images: ['/opengraph-image'],
+  },
 }
 
 const themeScript = `(function(){try{var p=localStorage.getItem('launchroom-theme')||'light';var t=p;if(p==='system'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}if(t!=='light'&&t!=='dark')t='light';var root=document.documentElement;root.setAttribute('data-theme',t);root.setAttribute('data-theme-preference',p);root.style.colorScheme=t}catch(e){}})();`

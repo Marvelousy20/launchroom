@@ -1,5 +1,8 @@
 import { Suspense } from 'react'
 import { ResetForm } from '@/components/auth-forms'
+import { privateMetadata } from '@/lib/branding'
+
+export const metadata = { ...privateMetadata, title: 'Choose a new password' }
 
 async function Reset({ searchParams }: { searchParams: Promise<{ token?: string }> }) {
   const { token = '' } = await searchParams

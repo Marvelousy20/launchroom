@@ -1,24 +1,29 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { publicMetadata } from '@/lib/branding'
 
-export const metadata: Metadata = { title: 'Features', description: 'What Lauunchroom can produce today.' }
+export const metadata: Metadata = publicMetadata(
+  '/features',
+  'Features',
+  'Brand marks, website copy and a downloadable website, created from the facts you provide.',
+)
 
 export default function FeaturesPage() {
   return (
     <article className="wrap py-12 lg:py-16">
-      <p className="text-sm font-semibold text-muted">What works today</p>
+      <p className="text-sm font-semibold text-muted">What you receive</p>
       <h1 className="mt-2 max-w-[16ch] text-[clamp(36px,5vw,56px)]">A brand, a website, and the files to own it.</h1>
       <p className="mt-4 max-w-[62ch] text-muted">
-        These are the parts that run in this product. Anything not listed here is not available to buy or switch on.
+        You describe the business. Launchroom produces the brand direction, the pages and a website you can download. You deploy it yourself.
       </p>
       <div className="mt-8 grid gap-4 lg:grid-cols-12">
         <section className="rounded-2xl border border-line bg-surface p-5 lg:col-span-7">
           <h2 className="text-2xl">Brand creation</h2>
-          <p className="mt-2 text-muted">From your brief, Lauunchroom draws a symbol, wordmark, reversed wordmark and monogram, plus a palette with hex values and contrast pairings. Type is chosen from a small set of SIL Open Font License families. Font files are not put in the download.</p>
+          <p className="mt-2 text-muted">From your brief, Launchroom draws a symbol, wordmark, reversed wordmark and monogram, plus a palette with hex values and contrast pairings. Type is chosen from a small set of SIL Open Font License families. Font files are not put in the download.</p>
         </section>
         <section className="rounded-2xl bg-surface-secondary p-5 lg:col-span-5">
           <h2 className="text-2xl">Copy</h2>
-          <p className="mt-2 text-muted">Headlines and page text are assembled from the offer, audience and details you saved. Missing facts are left out. Product photographs are the ones you upload. The studio does not invent a campaign for your business.</p>
+          <p className="mt-2 text-muted">Headlines and page text come from the offer, audience and details you saved. Missing facts are left out. You can upload product photographs. Professional and Business also include AI imagery.</p>
         </section>
         <section className="rounded-2xl bg-surface-secondary p-5 lg:col-span-5">
           <h2 className="text-2xl">Website</h2>
@@ -30,7 +35,7 @@ export default function FeaturesPage() {
         </section>
       </div>
       <section className="mt-8">
-        <h2 className="text-2xl">Not in this version</h2>
+        <h2 className="text-2xl">Outside this product</h2>
         <ul className="mt-3 grid gap-2 text-muted sm:grid-cols-2">
           <li>Hosting, domain registration or DNS</li>
           <li>Native checkout, inventory or memberships</li>

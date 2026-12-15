@@ -1,9 +1,7 @@
 import type { Metadata } from 'next'
+import { publicMetadata, SUPPORT_EMAIL } from '@/lib/branding'
 
-export const metadata: Metadata = {
-  title: 'Privacy',
-  description: 'How this Lauunchroom deployment handles personal data.',
-}
+export const metadata: Metadata = publicMetadata('/privacy', 'Privacy', 'How Launchroom handles personal data.')
 
 export default function PrivacyPage() {
   return (
@@ -11,7 +9,7 @@ export default function PrivacyPage() {
       <p className="text-sm text-muted">Effective 11 December 2026</p>
       <h1 className="mt-2 text-[clamp(36px,5vw,56px)]">Privacy</h1>
       <p className="mt-4 text-muted">
-        This notice describes the data this software actually stores and sends. It is written for this deployment. It is not a certificate of compliance, and it does not claim registration under the Nigeria Data Protection Act 2023. Whether that Act applies depends on the operator and the processing. The operator should confirm that before a public commercial launch.
+        This notice describes the personal data Launchroom stores and sends. It is not a certificate of compliance, and Launchroom does not claim registration under the Nigeria Data Protection Act 2023.
       </p>
       <nav className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label="On this page">
         <a href="#account">Account</a>
@@ -32,11 +30,11 @@ export default function PrivacyPage() {
       </section>
       <section id="support" className="mt-6">
         <h2 className="text-2xl">Support and enquiries</h2>
-        <p className="mt-2 text-muted">The Lauunchroom contact form stores your name, email, optional phone, topic and message, plus the network address used for rate limiting. If the operator has configured email delivery, a copy can be sent to the operator’s inbox. A downloaded business website does not send its contact form back to Lauunchroom. That form sends only to an address you configure after download.</p>
+        <p className="mt-2 text-muted">The contact form stores your name, email, optional phone, topic and message, plus the network address used for rate limiting. A copy is addressed to {SUPPORT_EMAIL}. A downloaded business website does not send its contact form back to Launchroom. That form sends only to an address you configure after download.</p>
       </section>
       <section id="ai" className="mt-6">
         <h2 className="text-2xl">AI and other processors</h2>
-        <p className="mt-2 text-muted">Brand marks, palettes and page structure are produced on this server from your brief. If the operator sets an OpenAI-compatible API key, revision text and product names may be sent to that provider to interpret a change. Passwords and uploaded images are not sent to the model. Reference links are stored and are not fetched. If email is configured, messages are sent through Resend. The host of this deployment is chosen by the operator. This build uses files on that server rather than a separate database.</p>
+        <p className="mt-2 text-muted">Brand marks, colours and page structure are produced from your brief. If an AI model is connected, a revision instruction and product names may be sent to that provider to interpret a change. Passwords and uploaded images are not sent. Reference links are stored and are not opened. Contact and password email, when sending is enabled, is delivered through Resend. Project data is stored so you can return to it.</p>
       </section>
       <section id="cookies" className="mt-6">
         <h2 className="text-2xl">Cookies and local storage</h2>
@@ -44,7 +42,7 @@ export default function PrivacyPage() {
       </section>
       <section id="rights" className="mt-6">
         <h2 className="text-2xl">Access, correction and deletion</h2>
-        <p className="mt-2 text-muted">Use the contact form and choose Privacy to ask for access, correction or deletion. You can also delete the account yourself in Settings. There is no separate published email address for privacy requests.</p>
+        <p className="mt-2 text-muted">Use the contact form and choose Privacy, or write to {SUPPORT_EMAIL}, to ask for access, correction or deletion. You can also delete the account yourself in Settings.</p>
       </section>
     </article>
   )

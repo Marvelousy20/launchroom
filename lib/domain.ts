@@ -333,7 +333,7 @@ export const QUOTA = {
 } as const
 
 export const TRADEMARK_NOTE =
-  'This direction is an original concept for review. Lauunchroom does not search trademarks or clear a name, slogan or logo. Have the owner review it before you treat it as exclusive.'
+  'This direction is an original concept for review. Launchroom does not search trademarks or clear a name, slogan or logo. Have the owner review it before you treat it as exclusive.'
 
 export function emptyBrief(narrative = ''): Brief {
   return {
@@ -473,6 +473,14 @@ export const signupSchema = z
 export const loginSchema = z.object({
   email: z.email('Enter the email on the account.'),
   password: z.string().min(1, 'Enter your password.').max(72),
+})
+
+export const planEnquirySchema = z.object({
+  name: z.string().trim().min(2, 'Enter your name.').max(80),
+  email: z.email('Enter a valid email.'),
+  plan: z.enum(['professional', 'business']),
+  note: z.string().trim().max(2000).optional(),
+  company: z.string().max(0).optional(),
 })
 
 export const contactSchema = z.object({

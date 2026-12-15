@@ -1,5 +1,7 @@
 import 'server-only'
 
+export { SUPPORT_EMAIL } from './branding'
+
 export async function sendEmail(to: string, subject: string, text: string): Promise<boolean> {
   const key = process.env.RESEND_API_KEY
   const from = process.env.MAIL_FROM

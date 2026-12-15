@@ -1,6 +1,6 @@
-# Lauunchroom
+# Launchroom
 
-Self-service studio for turning a business description into an approved brand and a website you can download. The founder supplies the facts and approvals. Lauunchroom produces the mark, the pages and the files. You deploy them yourself.
+Self-service studio for turning a business description into an approved brand and a website you can download. The founder supplies the facts and approvals. Launchroom produces the mark, the pages and the files. You deploy them yourself.
 
 ## Run
 
@@ -31,7 +31,7 @@ npm run build
 - Brand-kit files inside that download, and a separate brand-kit download
 - Contact messages stored in the support inbox
 
-The website zip is HTML, CSS, the images used on the site, and a README. It does not call Lauunchroom. The contact form sends only after `formEndpoint` is set in `site.config.js`. Hosting, domain registration and DNS are not part of the product. Card payments and a separate database are not connected.
+The website zip is HTML, CSS, the images used on the site, and a README. It does not call Launchroom. The contact form sends only after `formEndpoint` is set in `site.config.js`. Hosting, domain registration and DNS are not part of the product. Paid plans are requested from the pricing page. A separate database is not connected.
 
 ## Environment
 
@@ -45,19 +45,18 @@ No secret has a default value in the repository. If a variable is unset, the rel
 | `OPENAI_MODEL` | Optional model name. Defaults to `gpt-4o-mini`. |
 | `RESEND_API_KEY` | Optional email delivery. |
 | `MAIL_FROM` | Required with Resend. The from address Resend will accept. |
-| `CONTACT_INBOX` | Required with Resend. Where contact-form copies are sent. |
+| `CONTACT_INBOX` | Unused. Contact messages are addressed to support@lauunchroom.com. |
 | `OPERATOR_EMAIL` | Optional. The account email that can open `/app/support`. |
-| `BILLING_ENABLED` | Set to `true` only when a payment provider exists. Website download then stays closed, because this build does not take payment. |
+| `BILLING_ENABLED` | Set to `true` when a subscription provider is connected. Website download stays paused until then. |
 
 Data is stored in `data/db.json` and `data/uploads/`. That directory is local to one server and is not committed. It is not a multi-instance or serverless database. PostgreSQL is the intended production store and is not wired in this build.
 
 ## Owner decisions still open
 
-- Approved prices, currency, refunds and renewal terms
-- A payment provider
-- The operator email, mail from-address and support inbox
+- Refunds and renewal terms for Professional ($29/month) and Business ($79/month)
+- A subscription provider for paid plans
+- The operator email and the mail from-address Resend will accept
 - Governing law and any Nigeria Data Protection Act registration
-- A payment provider, if download should later require payment
 - A production database and object store
 
-Prices are intentionally unpublished. Checkout is closed.
+Published prices: Starter is free, Professional is $29/month, Business is $79/month. Paid plans are confirmed through the plan request form.

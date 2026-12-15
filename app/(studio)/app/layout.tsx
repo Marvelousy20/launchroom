@@ -6,7 +6,7 @@ export const instant = false
 
 export default function StudioLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Suspense fallback={<p className="p-6">Loading studio…</p>}>
+    <Suspense fallback={<p className="p-6">Loading your workspace…</p>}>
       <StudioFrame>{children}</StudioFrame>
     </Suspense>
   )
