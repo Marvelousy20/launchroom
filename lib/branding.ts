@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-export const SITE_NAME = 'Launchroom'
+export const SITE_NAME = 'Lauunchroom'
 export const SITE_URL = 'https://lauunchroom.com'
 export const SUPPORT_EMAIL = 'support@lauunchroom.com'
 

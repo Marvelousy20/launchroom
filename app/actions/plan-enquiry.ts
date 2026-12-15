@@ -39,11 +39,11 @@ export async function submitPlanEnquiry(_prev: ActionState, formData: FormData):
   if (providers().email) {
     await sendEmail(
       SUPPORT_EMAIL,
-      `Launchroom plan request: ${plan.name}`,
+      `Lauunchroom plan request: ${plan.name}`,
       `${parsed.data.name} <${parsed.data.email}>\n\n${body}`,
     )
   }
   return {
-    message: `Your ${plan.name} request is in. Launchroom will reply at ${parsed.data.email}. You can also write to ${SUPPORT_EMAIL}.`,
+    message: `Your ${plan.name} request is in. Lauunchroom will reply at ${parsed.data.email}. You can also write to ${SUPPORT_EMAIL}.`,
   }
 }

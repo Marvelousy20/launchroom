@@ -22,7 +22,7 @@ export function PlanEnquiry() {
       <p className="text-sm font-semibold text-muted">Plan request</p>
       <h2 className="mt-2 max-w-[18ch] text-[clamp(28px,4vw,40px)]">{`Start ${chosen.name}.`}</h2>
       <p className="mt-3 max-w-[58ch] text-muted">
-        Tell Launchroom which paid plan you want. We confirm {chosen.name} at {planPrice(chosen)} with you by email before the subscription begins.
+        Tell Lauunchroom which paid plan you want. We confirm {chosen.name} at {planPrice(chosen)} with you by email before the subscription begins.
       </p>
       <form className="mt-6 grid gap-4 sm:grid-cols-2" action={action} noValidate>
         <div className="absolute -left-[9999px]" aria-hidden="true">

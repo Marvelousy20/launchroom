@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Launchroom'
+export const alt = 'Lauunchroom'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -34,7 +34,7 @@ export default function OpenGraphImage() {
           >
             L
           </div>
-          <div style={{ fontSize: 64, color: '#191919', letterSpacing: -1 }}>Launchroom</div>
+          <div style={{ fontSize: 64, color: '#191919', letterSpacing: -1 }}>Lauunchroom</div>
         </div>
         <div style={{ marginTop: 28, fontSize: 36, color: '#625D57', maxWidth: 820 }}>
           Your business. Your brand. Your website.

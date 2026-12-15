@@ -64,7 +64,7 @@ export const PRICING_FAQ: [string, string][] = [
   ['Can I start without a subscription?', 'Yes. Starter is free and includes limited AI generations, a basic brand identity and one project.'],
   ['What does Professional include?', 'Professional is $29 a month. It includes a complete AI-powered brand identity, website generation, AI imagery, revisions and downloadable source code.'],
   ['What does Business include?', 'Business is $79 a month. It adds multiple projects, higher generation limits, advanced brand assets and priority support.'],
-  ['How do I start a paid plan?', 'Request Professional or Business on this page. Launchroom confirms the plan with you by email before the subscription begins.'],
+  ['How do I start a paid plan?', 'Request Professional or Business on this page. Lauunchroom confirms the plan with you by email before the subscription begins.'],
   ['Can I change plans later?', 'Yes. Write to support@lauunchroom.com and name the plan you want. Downloaded files stay with you.'],
 ]
 

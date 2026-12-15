@@ -108,7 +108,7 @@ export function runChecks(input: {
   pass(
     'portable',
     'Portable files',
-    'The download is static HTML, CSS and the images used on the site. It does not call Launchroom. You choose where to deploy it.',
+    'The download is static HTML, CSS and the images used on the site. It does not call Lauunchroom. You choose where to deploy it.',
   )
   pass('metadata', 'Metadata', 'The public page title and description come from the business name and offer.')
   return items

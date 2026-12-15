@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { publicMetadata, SUPPORT_EMAIL } from '@/lib/branding'
 
-export const metadata: Metadata = publicMetadata('/privacy', 'Privacy', 'How Launchroom handles personal data.')
+export const metadata: Metadata = publicMetadata('/privacy', 'Privacy', 'How Lauunchroom handles personal data.')
 
 export default function PrivacyPage() {
   return (
@@ -9,7 +9,7 @@ export default function PrivacyPage() {
       <p className="text-sm text-muted">Effective 11 December 2026</p>
       <h1 className="mt-2 text-[clamp(36px,5vw,56px)]">Privacy</h1>
       <p className="mt-4 text-muted">
-        This notice describes the personal data Launchroom stores and sends. It is not a certificate of compliance, and Launchroom does not claim registration under the Nigeria Data Protection Act 2023.
+        This notice describes the personal data Lauunchroom stores and sends. It is not a certificate of compliance, and Lauunchroom does not claim registration under the Nigeria Data Protection Act 2023.
       </p>
       <nav className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label="On this page">
         <a href="#account">Account</a>
@@ -30,7 +30,7 @@ export default function PrivacyPage() {
       </section>
       <section id="support" className="mt-6">
         <h2 className="text-2xl">Support and enquiries</h2>
-        <p className="mt-2 text-muted">The contact form stores your name, email, optional phone, topic and message, plus the network address used for rate limiting. A copy is addressed to {SUPPORT_EMAIL}. A downloaded business website does not send its contact form back to Launchroom. That form sends only to an address you configure after download.</p>
+        <p className="mt-2 text-muted">The contact form stores your name, email, optional phone, topic and message, plus the network address used for rate limiting. A copy is addressed to {SUPPORT_EMAIL}. A downloaded business website does not send its contact form back to Lauunchroom. That form sends only to an address you configure after download.</p>
       </section>
       <section id="ai" className="mt-6">
         <h2 className="text-2xl">AI and other processors</h2>

@@ -36,7 +36,7 @@ export async function submitContact(_prev: ActionState, formData: FormData): Pro
   const emailed = providers().email
     ? await sendEmail(
         SUPPORT_EMAIL,
-        `Launchroom support: ${parsed.data.category}`,
+        `Lauunchroom support: ${parsed.data.category}`,
         `${parsed.data.name} <${parsed.data.email}>\n${parsed.data.phone}\n\n${parsed.data.message}`,
       )
     : false

@@ -14,12 +14,12 @@ export default function FeaturesPage() {
       <p className="text-sm font-semibold text-muted">What you receive</p>
       <h1 className="mt-2 max-w-[16ch] text-[clamp(36px,5vw,56px)]">A brand, a website, and the files to own it.</h1>
       <p className="mt-4 max-w-[62ch] text-muted">
-        You describe the business. Launchroom produces the brand direction, the pages and a website you can download. You deploy it yourself.
+        You describe the business. Lauunchroom produces the brand direction, the pages and a website you can download. You deploy it yourself.
       </p>
       <div className="mt-8 grid gap-4 lg:grid-cols-12">
         <section className="rounded-2xl border border-line bg-surface p-5 lg:col-span-7">
           <h2 className="text-2xl">Brand creation</h2>
-          <p className="mt-2 text-muted">From your brief, Launchroom draws a symbol, wordmark, reversed wordmark and monogram, plus a palette with hex values and contrast pairings. Type is chosen from a small set of SIL Open Font License families. Font files are not put in the download.</p>
+          <p className="mt-2 text-muted">From your brief, Lauunchroom draws a symbol, wordmark, reversed wordmark and monogram, plus a palette with hex values and contrast pairings. Type is chosen from a small set of SIL Open Font License families. Font files are not put in the download.</p>
         </section>
         <section className="rounded-2xl bg-surface-secondary p-5 lg:col-span-5">
           <h2 className="text-2xl">Copy</h2>
