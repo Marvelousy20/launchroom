@@ -24,7 +24,7 @@ export async function GET() {
   return new Response(JSON.stringify(body, null, 2), {
     headers: {
       'Content-Type': 'application/json',
-      'Content-Disposition': 'attachment; filename="launchroom-export.json"',
+      'Content-Disposition': 'attachment; filename="lauunchroom-export.json"',
       'Cache-Control': 'private, no-store',
     },
   })

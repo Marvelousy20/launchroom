@@ -66,7 +66,7 @@ export default function HomePage() {
       </section>
 
       <section className="wrap py-12 lg:py-16">
-        <h2 className="text-[clamp(28px,4vw,40px)]">Five steps. You decide, Launchroom produces.</h2>
+        <h2 className="text-[clamp(28px,4vw,40px)]">Five steps. You decide, lauunchroom produces.</h2>
         <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {steps.map((step, index) => {
             const Icon = step.icon
@@ -89,7 +89,7 @@ export default function HomePage() {
           <div className="lg:col-span-7">
             <h2 className="text-[clamp(28px,4vw,40px)]">Built by AI. Directed by you.</h2>
             <p className="mt-3 max-w-[52ch] text-muted">
-              Launchroom draws an original symbol, wordmark, monogram, palette and type pairing from the brief. You can ask for it to be warmer, quieter, or a different mark before the website is built.
+              lauunchroom draws an original symbol, wordmark, monogram, palette and type pairing from the brief. You can ask for it to be warmer, quieter, or a different mark before the website is built.
             </p>
             <Link className="btn btn-secondary mt-5" href="/features">See what is included</Link>
           </div>
@@ -117,7 +117,7 @@ export default function HomePage() {
           {[
             ['Enquiry', 'The downloaded contact form sends only after you connect an https form service. The README shows where to set it.'],
             ['WhatsApp catalogue', 'Each product can open a message to a number you supply, with the product name in the text. The link keeps working after download.'],
-            ['Booking link', 'A button can point at a booking service you already use. Launchroom does not run the calendar.'],
+            ['Booking link', 'A button can point at a booking service you already use. lauunchroom does not run the calendar.'],
           ].map(([title, body]) => (
             <article key={title} className="rounded-2xl bg-surface-secondary p-4">
               <h3 className="text-xl">{title}</h3>
@@ -135,10 +135,10 @@ export default function HomePage() {
         <div className="mt-4 border-b border-line">
           {[
             ['What do I actually receive?', 'An approved brand direction with SVG logos and a PNG symbol, plus a responsive website you can download. The zip includes the pages, styling, images used on the site, brand files and a README for running it locally and deploying it yourself.'],
-            ['Who writes the facts?', 'You do. Launchroom will not invent products, prices, reviews, addresses or opening hours.'],
-            ['Does Launchroom host the website?', 'No. You download the approved site and deploy it with a provider you choose. Launchroom does not register domains or manage DNS.'],
+            ['Who writes the facts?', 'You do. lauunchroom will not invent products, prices, reviews, addresses or opening hours.'],
+            ['Does lauunchroom host the website?', 'No. You download the approved site and deploy it with a provider you choose. lauunchroom does not register domains or manage DNS.'],
             ['Is the name cleared as a trademark?', 'No. You review the name and mark before you rely on them.'],
-            ['When do I pay?', 'Checkout is not open. Launchroom does not charge until approved prices and a payment provider are in place.'],
+            ['When do I pay?', 'Checkout is not open. lauunchroom does not charge until approved prices and a payment provider are in place.'],
           ].map(([q, a]) => (
             <details key={q} className="faq">
               <summary>
@@ -155,7 +155,7 @@ export default function HomePage() {
         <div className="signature grain rounded-2xl p-2">
           <div className="rounded-xl bg-surface px-5 py-8 sm:px-8">
             <h2 className="max-w-[18ch] text-[clamp(28px,4vw,44px)]">Create, customise and take ownership.</h2>
-            <p className="mt-3 max-w-[48ch] text-muted">Bring the offer, the audience and the action you want. Launchroom will not fill the gaps with fiction.</p>
+            <p className="mt-3 max-w-[48ch] text-muted">Bring the offer, the audience and the action you want. lauunchroom will not fill the gaps with fiction.</p>
             <Link className="btn btn-primary mt-5" href="/signup">Create your website</Link>
           </div>
         </div>

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Privacy',
-  description: 'How this Launchroom Studio deployment handles personal data.',
+  description: 'How this lauunchroom deployment handles personal data.',
 }
 
 export default function PrivacyPage() {
@@ -32,7 +32,7 @@ export default function PrivacyPage() {
       </section>
       <section id="support" className="mt-6">
         <h2 className="text-2xl">Support and enquiries</h2>
-        <p className="mt-2 text-muted">The Launchroom contact form stores your name, email, optional phone, topic and message, plus the network address used for rate limiting. If the operator has configured email delivery, a copy can be sent to the operator’s inbox. A downloaded business website does not send its contact form back to Launchroom. That form sends only to an address you configure after download.</p>
+        <p className="mt-2 text-muted">The lauunchroom contact form stores your name, email, optional phone, topic and message, plus the network address used for rate limiting. If the operator has configured email delivery, a copy can be sent to the operator’s inbox. A downloaded business website does not send its contact form back to lauunchroom. That form sends only to an address you configure after download.</p>
       </section>
       <section id="ai" className="mt-6">
         <h2 className="text-2xl">AI and other processors</h2>

@@ -1,6 +1,6 @@
-# Launchroom Studio
+# lauunchroom
 
-Self-service studio for turning a business description into an approved brand and a website you can download. The founder supplies the facts and approvals. Launchroom produces the mark, the pages and the files. You deploy them yourself.
+Self-service studio for turning a business description into an approved brand and a website you can download. The founder supplies the facts and approvals. lauunchroom produces the mark, the pages and the files. You deploy them yourself.
 
 ## Run
 
@@ -31,7 +31,7 @@ npm run build
 - Brand-kit files inside that download, and a separate brand-kit download
 - Contact messages stored in the support inbox
 
-The website zip is HTML, CSS, the images used on the site, and a README. It does not call Launchroom. The contact form sends only after `formEndpoint` is set in `site.config.js`. Hosting, domain registration and DNS are not part of the product. Card payments and a separate database are not connected.
+The website zip is HTML, CSS, the images used on the site, and a README. It does not call lauunchroom. The contact form sends only after `formEndpoint` is set in `site.config.js`. Hosting, domain registration and DNS are not part of the product. Card payments and a separate database are not connected.
 
 ## Environment
 

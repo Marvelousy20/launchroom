@@ -36,13 +36,13 @@ export async function submitContact(_prev: ActionState, formData: FormData): Pro
   if (providers().email && process.env.CONTACT_INBOX) {
     await sendEmail(
       process.env.CONTACT_INBOX,
-      `Launchroom support: ${parsed.data.category}`,
+      `lauunchroom support: ${parsed.data.category}`,
       `${parsed.data.name} <${parsed.data.email}>\n${parsed.data.phone}\n\n${parsed.data.message}`,
     )
   }
   return {
     message: providers().email
       ? 'Your message is stored in the support inbox and a copy was sent to the operator.'
-      : 'Your message is stored in the Launchroom support inbox. This deployment does not publish an email address or a response time.',
+      : 'Your message is stored in the lauunchroom support inbox. This deployment does not publish an email address or a response time.',
   }
 }

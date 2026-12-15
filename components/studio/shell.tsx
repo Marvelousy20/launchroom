@@ -16,7 +16,7 @@ const links = [
 export async function StudioFrame({ children }: { children: React.ReactNode }) {
   const user = await requireUser()
   const nav = (
-    <nav className="studio-nav mt-4 grid gap-1" aria-label="Studio">
+    <nav className="studio-nav mt-4 grid gap-1" aria-label="Workspace">
       {links.map(([href, label]) => (
         <Link key={href} href={href}>
           {label}
@@ -30,7 +30,7 @@ export async function StudioFrame({ children }: { children: React.ReactNode }) {
       <aside className="border-b border-line bg-surface lg:min-h-screen lg:border-r lg:border-b-0">
         <div className="p-4">
           <Link href="/app" className="font-[family-name:var(--font-display)] text-lg no-underline">
-            Launchroom
+            lauunchroom
           </Link>
           <p className="truncate text-sm text-muted">{user.email}</p>
           <details className="mt-3 lg:hidden">

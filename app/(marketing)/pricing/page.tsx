@@ -3,13 +3,13 @@ import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Pricing',
-  description: 'Launchroom is not charging yet. Checkout opens only with approved prices.',
+  description: 'lauunchroom is not charging yet. Checkout opens only with approved prices.',
 }
 
 const plans = [
   ['Brand identity', 'A direction you can approve: symbol, wordmarks, palette, type notes and a downloadable kit. No website is generated.'],
   ['Brand and website', 'The brand plus a brochure, service or small catalogue site, revisions, launch checks and a downloadable static website.'],
-  ['Further revisions', 'Return to a saved project, request another change, and download the updated version. Launchroom does not host the site.'],
+  ['Further revisions', 'Return to a saved project, request another change, and download the updated version. lauunchroom does not host the site.'],
 ]
 
 export default function PricingPage() {
@@ -17,7 +17,7 @@ export default function PricingPage() {
     <article className="wrap py-12 lg:py-16">
       <h1 className="max-w-[16ch] text-[clamp(36px,5vw,56px)]">Checkout is closed.</h1>
       <p className="mt-4 max-w-[62ch] text-muted">
-        Launchroom will not show a price, take a payment, or sell a feature that is not running. The three outcomes below describe the product. Amounts, allowances and refunds need the operator’s approval before anyone is charged.
+        lauunchroom will not show a price, take a payment, or sell a feature that is not running. The three outcomes below describe the product. Amounts, allowances and refunds need the operator’s approval before anyone is charged.
       </p>
       <div className="mt-8 grid gap-4 lg:grid-cols-3">
         {plans.map(([title, body]) => (
